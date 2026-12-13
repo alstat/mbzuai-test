@@ -1,0 +1,134 @@
+{
+  "editorState": {
+    "root": {
+      "children": [
+        {
+          "children": [
+            {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "MBZUAI Screen Test",
+              "type": "text",
+              "version": 1
+            }
+          ],
+          "direction": null,
+          "format": "center",
+          "indent": 0,
+          "type": "heading",
+          "version": 1,
+          "tag": "h1"
+        },
+        {
+          "children": [],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "extended-paragraph",
+          "version": 1,
+          "textFormat": 0,
+          "textStyle": ""
+        },
+        {
+          "children": [
+            {
+              "children": [
+                {
+                  "detail": 0,
+                  "format": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "text": "Suppose ",
+                  "type": "text",
+                  "version": 1
+                },
+                {
+                  "equation": "P(A)=0.45, P(B)=0.35",
+                  "type": "equation",
+                  "version": 1,
+                  "inline": true
+                },
+                {
+                  "detail": 0,
+                  "format": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "text": "and ",
+                  "type": "text",
+                  "version": 1
+                },
+                {
+                  "equation": "P(A\\cup B)=0.6",
+                  "type": "equation",
+                  "version": 1,
+                  "inline": true
+                },
+                {
+                  "detail": 0,
+                  "format": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "text": ", what is the ",
+                  "type": "text",
+                  "version": 1
+                }
+              ],
+              "direction": null,
+              "format": "",
+              "indent": 0,
+              "type": "listitem",
+              "version": 1,
+              "value": 1
+            }
+          ],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "list",
+          "version": 1,
+          "listType": "number",
+          "start": 1,
+          "tag": "ol"
+        },
+        {
+          "children": [],
+          "direction": null,
+          "format": "",
+          "indent": 0,
+          "type": "extended-paragraph",
+          "version": 1,
+          "textFormat": 0,
+          "textStyle": ""
+        }
+      ],
+      "direction": null,
+      "format": "",
+      "indent": 0,
+      "type": "root",
+      "version": 1,
+      "$": {
+        "novel": {
+          "pageSize": "trade",
+          "bodyFont": "literata",
+          "dropCap": false,
+          "dropCapFont": "playfair-display",
+          "paperOpacity": 1,
+          "paperLight": "ivory",
+          "paperDark": "slate",
+          "panelBackground": true,
+          "chapterRecto": false,
+          "chapterNumbers": false,
+          "margins": null,
+          "header": "none",
+          "footer": "none",
+          "tocSections": false
+        }
+      }
+    }
+  },
+  "lastSaved": 1797035100597,
+  "source": "Ziya",
+  "version": "0.41.0"
+}

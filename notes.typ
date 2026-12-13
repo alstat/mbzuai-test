@@ -1,0 +1,97 @@
+#let title = "Introduction to Probability, Calculus, & Machine Learning"
+#let subtitle = "A problem / solution"
+#let author = "Al-Ahmadgaid B. Asaad"
+#let ink = rgb("#512A35")
+#let paper = rgb("#F5EBE0")
+#let gold = rgb("#A7764D")
+
+#set document(title: title, author: author)
+#set page(paper: "a5", margin: 20mm)
+#set text(size: 11pt)
+#set par(justify: false)
+#set heading(numbering: "1.1")
+
+#page(fill: paper)[
+  #set text(fill: ink)
+  #line(length: 100%, stroke: 0.6pt + gold)
+  #v(33mm)
+  #text(size: 34pt, weight: "bold")[#title]
+
+  #text(size: 16pt, style: "italic")[#subtitle]
+  #v(1em)
+  #smallcaps(author)
+
+  #v(1fr)
+  #smallcaps[ZiyaLab]
+  #line(length: 100%, stroke: 0.6pt + gold)
+]
+
+#outline(title: [Contents], depth: 2)
+#pagebreak()
+#set page(numbering: "1")
+#counter(page).update(1)
+
+#show heading.where(level: 1): it => block(below: 14pt)[
+  #text(fill: gold, size: 11pt, tracking: 1.6pt, weight: "bold")[
+    CHAPTER #counter(heading).display("1")
+  ]
+
+  #text(fill: ink, size: 26pt, weight: "bold")[#it.body]
+]
+
+#let proof(body) = block[
+  *Proof.* #body #h(1fr) □
+]
+
+= Introduction
+This chapter will focus on the concept of probability theory.
+
+== Problems
++ Suppose $P(A)=0.45, P(B)=0.35, $ and $P(A union B)=0.6$, what is the $P(A|B)?$
+
+  #proof[
+  $
+    P(A|B) &= frac(P(A inter B), P(B)) 
+      = frac(P(A) + P(B) - P(A union B), P(B)) \
+      &= frac(0.45 + 0.35 - 0.6, 0.35) = frac(0.2, 0.35) = frac(4, 7)
+  $]
+
++ A box contains 5 working and 4 defective parts. Three are drawn uniformly without replacement. What is the probability of drawing exactly two working parts?
+  #proof[We'll solve this in different approaches:
+  $
+    frac(binom(5, 2) binom(4, 1), binom(9, 3)) 
+      = frac(10 times 4, 84) = frac(10, 21)
+  $
+  ]
+// ziya:cell julia id=1qcx output=none
+//binomial(5, 2)
+// binomial(9, 3)
+// 40//84
+// ziya:end
+  The other proof is as follows:
+  #proof[
+    Let $A$ be the event of drawing parts and let $a_i in A$. So that, $Omega := {W, D}$, so that the following are the combinations of drawing exactly two working parts:
+    $
+      {W, W, D}, {W, D, W}, {D, W, W}
+    $
+    Therefore, 
+    $
+      P({W, W, D}) =& P(d_1 = W) times P(d_2 = W|d_1 = W) \ 
+        &times P(d_3 = D | d_1 = W, d_2 = W) \
+        =& frac(5, 9) times frac(4, 8) times frac(4, 7) = frac(10, 63). \
+      P({W, D, W}) =& P(d_1 = W) times P(d_2 = D|d_1 = W) \ 
+        &times P(d_3 = W | d_1 = W, d_2 = D) \
+        =& frac(5, 9) times frac(4, 8) times frac(4, 7) = frac(10, 63). \
+      P({D, W, W}) =& P(d_1 = D) times P(d_2 = W|d_1 = D) \ 
+        &times P(d_3 = W | d_1 = D, d_2 = W) \
+        =& frac(4, 9) times frac(5, 8) times frac(4, 7) = frac(10, 63). \
+    $
+    Finally,
+    $
+      P({W, W, D}, {W, D, W}, {D, W, W}) = 3 times frac(10, 63) = frac(10, 21).
+    $
+  ]
+// ziya:cell julia id=8sy5 output=none
+// 5//9 * 4//8 * 4//7
+// 3*10//63
+// ziya:end
