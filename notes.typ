@@ -46,45 +46,45 @@
 = Introduction
 This chapter will focus on the concept of probability theory.
 
-== Problems
-+ Suppose $P(A)=0.45, P(B)=0.35, $ and $P(A union B)=0.6$, what is the $P(A|B)?$
+== Probability
++ Suppose $P(A)=0.45, P(B)=0.35,$ and $P(A union B)=0.6$, what is the $P(A|B)?$
 
   #proof[
-  $
-    P(A|B) &= frac(P(A inter B), P(B)) 
-      = frac(P(A) + P(B) - P(A union B), P(B)) \
-      &= frac(0.45 + 0.35 - 0.6, 0.35) = frac(0.2, 0.35) = frac(4, 7)
-  $]
+    $
+      P(A|B) & = frac(P(A inter B), P(B))
+               = frac(P(A) + P(B) - P(A union B), P(B)) \
+             & = frac(0.45 + 0.35 - 0.6, 0.35) = frac(0.2, 0.35) = frac(4, 7)
+    $]
 
 + A box contains 5 working and 4 defective parts. Three are drawn uniformly without replacement. What is the probability of drawing exactly two working parts?
   #proof[We'll solve this in different approaches:
-  $
-    frac(binom(5, 2) binom(4, 1), binom(9, 3)) 
+    $
+      frac(binom(5, 2) binom(4, 1), binom(9, 3))
       = frac(10 times 4, 84) = frac(10, 21)
-  $
+    $
   ]
-// ziya:cell julia id=1qcx output=none
-//binomial(5, 2)
-// binomial(9, 3)
-// 40//84
-// ziya:end
+  // ziya:cell julia id=1qcx output=none
+  //binomial(5, 2)
+  // binomial(9, 3)
+  // 40//84
+  // ziya:end
   The other proof is as follows:
   #proof[
     Let $A$ be the event of drawing parts and let $a_i in A$. So that, $Omega := {W, D}$, so that the following are the combinations of drawing exactly two working parts:
     $
       {W, W, D}, {W, D, W}, {D, W, W}
     $
-    Therefore, 
+    Therefore,
     $
-      P({W, W, D}) =& P(d_1 = W) times P(d_2 = W|d_1 = W) \ 
-        &times P(d_3 = D | d_1 = W, d_2 = W) \
-        =& frac(5, 9) times frac(4, 8) times frac(4, 7) = frac(10, 63). \
-      P({W, D, W}) =& P(d_1 = W) times P(d_2 = D|d_1 = W) \ 
-        &times P(d_3 = W | d_1 = W, d_2 = D) \
-        =& frac(5, 9) times frac(4, 8) times frac(4, 7) = frac(10, 63). \
-      P({D, W, W}) =& P(d_1 = D) times P(d_2 = W|d_1 = D) \ 
-        &times P(d_3 = W | d_1 = D, d_2 = W) \
-        =& frac(4, 9) times frac(5, 8) times frac(4, 7) = frac(10, 63). \
+      P({W, W, D}) = & P(d_1 = W) times P(d_2 = W|d_1 = W) \
+                     & times P(d_3 = D | d_1 = W, d_2 = W) \
+                   = & frac(5, 9) times frac(4, 8) times frac(4, 7) = frac(10, 63). \
+      P({W, D, W}) = & P(d_1 = W) times P(d_2 = D|d_1 = W) \
+                     & times P(d_3 = W | d_1 = W, d_2 = D) \
+                   = & frac(5, 9) times frac(4, 8) times frac(4, 7) = frac(10, 63). \
+      P({D, W, W}) = & P(d_1 = D) times P(d_2 = W|d_1 = D) \
+                     & times P(d_3 = W | d_1 = D, d_2 = W) \
+                   = & frac(4, 9) times frac(5, 8) times frac(4, 7) = frac(10, 63). \
     $
     Finally,
     $
@@ -95,3 +95,38 @@ This chapter will focus on the concept of probability theory.
 // 5//9 * 4//8 * 4//7
 // 3*10//63
 // ziya:end
+
++ A condition affects 1% of people. A test has 90% sensitivity and a 4% false-positive rate. What is the $P("condition"|"positive")$?
+  #proof[
+    A false-positive rate meant that there is 4% chance that
+    the model will make false judgement.
+    A 90% sensitivity meant that the model
+  ]
+
++ A website visitor independently converts with probability $frac(1, 4)$. With six visitors, what is the probability of zero conversions?
+  #proof[
+    Let $A$ be the event of a website getting a visitor, and suppose $C$ is converted visitor and $D$ is not. Then,
+    $
+      P(A=C) = frac(1, 4); P(A=D) = frac(3, 4).
+    $
+    So that,
+    $
+      P(A=C)^0 P(A=D)^6 = frac(3, 4)^6 = frac(1, 64)
+    $
+    // ziya:cell julia id=psk2 output=none
+    //(3//6)^6
+    // ziya:end
+  ]
++ If $"E"(X)=2$ and $"Var"(X)=4$, find $("E"(3X - 2), "Var"(3X - 2)$.
+  #proof[
+
+  ]
++ Independent counts $X$ and $Y$ are Poisson with means 2 and 3. What is $P(X + Y = 0)$?
+
++ If $"Var"(X)=4, "Var"(Y)=9, "Cov"(X, Y)=2,$ what is $"Var"(X-Y)$?
+
++ Which result gives the limiting standard normal distribution of the standardized sample mean for i.i.d. draws with finite positive variance? \
+  #h(2em) Answer: Central Limit Theorem
+
+== Mathematics
++ If $A$ is $3 times 4$ and $B$ is $4 times 2$, what is the shape of $A B$?
