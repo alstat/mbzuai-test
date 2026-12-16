@@ -145,5 +145,10 @@ This chapter will focus on the concept of probability theory.
 + Find the gradient of $f(x, y) = x y^2 + e^x$ at (0, 2).
 
 + Evaluate $integral_0^2 3 x ^2 dif x$.
+  #proof[
+    $
+      integral_0^2 3x^2 dif x = lr(frac(3x^3, 3) |)_0^2 = 2^3 = 8.
+    $
+  ]
 
 + Classify the stationary point $(0, 0)$ of $f(x, y) = x^2 - y^2$. Strict local minimum, strict local maximum, saddle point, or flat local minimum?
