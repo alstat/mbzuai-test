@@ -131,4 +131,19 @@ This chapter will focus on the concept of probability theory.
   #h(2em) Answer: Central Limit Theorem
 
 == Mathematics
-+ If $A$ is $3 times 4$ and $B$ is $4 times 2$, what is the shape of $A B$?
++ If $A$ is $3 times 4$ and $B$ is $4 times 2$, what is the shape of $A B$? \
+  #h(2em) Answer: $3 times 2$
+
++ An $m times 3$ matrix $A$ has rank 1. Given that $A x = b$ is consistent, what is the dimension of its solution set?
+
++ Project $u = (3, 1)^T$ orthogonally onto the span of $v = (1, 1)^T$.
+
++ What are the eigenvalues of $mat(3, 2; 2, 3)$?
+
++ Which statement describes $A = mat(2, 0; 0, 0)$? Positive definite, Positive semidefinite and singular, Indefinite, or Negative definite.
+
++ Find the gradient of $f(x, y) = x y^2 + e^x$ at (0, 2).
+
++ Evaluate $integral_0^2 3 x ^2 dif x$.
+
++ Classify the stationary point $(0, 0)$ of $f(x, y) = x^2 - y^2$. Strict local minimum, strict local maximum, saddle point, or flat local minimum?
