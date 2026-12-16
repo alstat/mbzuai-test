@@ -143,7 +143,9 @@ This chapter will focus on the concept of probability theory.
 + Which statement describes $A = mat(2, 0; 0, 0)$? Positive definite, Positive semidefinite and singular, Indefinite, or Negative definite.
 
 + Find the gradient of $f(x, y) = x y^2 + e^x$ at (0, 2).
-
+  #proof[
+    $frac(partial, partial x) f(x, y) = y^2 + e^x$, and $frac(partial, partial y) f(x, y) = 2x y$
+  ]
 + Evaluate $integral_0^2 3 x ^2 dif x$.
   #proof[
     $
@@ -151,17 +153,21 @@ This chapter will focus on the concept of probability theory.
     $
   ]
 
-+ Classify the stationary point $(0, 0)$ of $f(x, y) = x^2 - y^2$. Strict local minimum, strict local maximum, saddle point, or flat local minimum?
-// ziya:cell julia id=x9y2 output=none
-//using Pkg
-// Pkg.add("PlotlyJS")
-// using PlotlyJS
-// 
++ Classify the stationary point $(0, 0)$ of $f(x, y) = x^2 - y^2$. Strict local minimum, strict local maximum, saddle point, or flat local minimum? \
+  #h(2em) Answer: saddle point.
+  #align(center)[
+    #image("notes-julia-plot.jpg", width: 80%)
+  ]
+// ziya:cell julia id=0dvy output=none show=code
+//using CairoMakie
 // 
 // x = range(-3, 3; length=100)
 // y = range(-3, 3; length=100)
-// f(x, y) = x^2 - y^2
-// z = [[f(xi, yj)] for xi in x, yj in y]
+// z = [xi^2 - yj^2 for xi in x, yj in y]
 // 
-// plot(surface(x=collect(x), y=collect(y), z=z)
+// fig = Figure()
+// ax = Axis3(fig[1, 1]; xlabel="x", ylabel="y", zlabel="z")
+// surface!(ax, x, y, z)
+// 
+// fig
 // ziya:end
