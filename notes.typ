@@ -98,7 +98,7 @@ This chapter will focus on the concept of probability theory.
 
 + A condition affects 1% of people. A test has 90% sensitivity and a 4% false-positive rate. What is the $P("condition"|"positive")$?
   #proof[
-    A false-positive rate meant that there is 4% chance that the model will make false judgement. A 90% sensitivity meant that the model
+    The sensitivity of a model is $frac("True Positive", "True Positive" + "False Negative")$, so that 90% sensitivity means $frac(90, 90+10)=0.9$, therefore the false negative is $10%$. For the false-positive rate, the formula is $frac("False Positive", "False Positive" + "True Negative")$
   ]
 
 + A website visitor independently converts with probability $frac(1, 4)$. With six visitors, what is the probability of zero conversions?
