@@ -98,9 +98,7 @@ This chapter will focus on the concept of probability theory.
 
 + A condition affects 1% of people. A test has 90% sensitivity and a 4% false-positive rate. What is the $P("condition"|"positive")$?
   #proof[
-    A false-positive rate meant that there is 4% chance that
-    the model will make false judgement.
-    A 90% sensitivity meant that the model
+    A false-positive rate meant that there is 4% chance that the model will make false judgement. A 90% sensitivity meant that the model
   ]
 
 + A website visitor independently converts with probability $frac(1, 4)$. With six visitors, what is the probability of zero conversions?
@@ -117,13 +115,17 @@ This chapter will focus on the concept of probability theory.
     //(3//6)^6
     // ziya:end
   ]
-+ If $"E"(X)=2$ and $"Var"(X)=4$, find $("E"(3X - 2), "Var"(3X - 2)$.
++ If $bb(E)(X)=2$ and $bb(V)(X)=4$, find $(bb(E)(3X - 2), bb(V)(3X - 2))$.
   #proof[
-
+    Since $bb(E)(a X + b Y + c) = a bb(E) + b bb(E)Y + c$, then $bb(E)(3X - 2) = 3 bb(E)(X) - 2 = 3 times 2 - 2 = 6 - 2 = 4$. Moreover, $bb(V)(a X + b) = a^2bb(V)(X)$, then $bb(V)(3X - 2) = 9bb(V)(X) = 9 times 4 = 36$.
   ]
-+ Independent counts $X$ and $Y$ are Poisson with means 2 and 3. What is $P(X + Y = 0)$?
++ Independent counts $X$ and $Y$ are Poisson with means 2 and 3. What is $P(X + Y = 0)$? \
+  #h(2em) Answer: Poisson with mean $2 + 3 = 5$.
 
-+ If $"Var"(X)=4, "Var"(Y)=9, "Cov"(X, Y)=2,$ what is $"Var"(X-Y)$?
++ If $bb(V)(X)=4, bb(V)(Y)=9, bb(C)"ov"(X, Y)=2,$ what is $bb(V)(X-Y)$?
+  #proof[
+    Since $bb(V)(X + Y) = bb(V)(X) + bb(V)(Y) - 2bb(C)"ov"(X, Y)$. Then, $bb(V)(X - Y) = bb(V)(X) + (-1)^2 bb(V)(Y) - 2bb(C)"ov"(X, Y) = 4 + 9 - 4 = 9$.
+  ]
 
 + Which result gives the limiting standard normal distribution of the standardized sample mean for i.i.d. draws with finite positive variance? \
   #h(2em) Answer: Central Limit Theorem
