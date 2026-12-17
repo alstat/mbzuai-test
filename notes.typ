@@ -139,14 +139,53 @@ This chapter will focus on the concept of probability theory.
 + Project $u = (3, 1)^T$ orthogonally onto the span of $v = (1, 1)^T$.
 
 + What are the eigenvalues of $mat(3, 2; 2, 3)$?
-
+  #proof[
+    Let $A$ be the given matrix, then 
+    $
+      det(A - lambda I) = &det mat(3-lambda, 2; 2, 3-lambda) = 4 - (3-lambda)^2 \
+                        = & 4 - (9 - 6lambda + lambda^2) = -5 +6lambda -lambda^2
+    $
+  ]  
+// ziya:cell julia id=qaeb output=none
+//using LinearAlgebra
+// 
+// A = [3 2; 2 3];
+// eigvals(Symmetric(A))
+// ziya:end
 + Which statement describes $A = mat(2, 0; 0, 0)$? Positive definite, Positive semidefinite and singular, Indefinite, or Negative definite.
+  #proof[
+    For a real symmetric matrix $A$, these terms describe the sign of the quadratic form $q(x) = x^top A x$. We can classify $A$ by looking at its eigenvalues:
+    #table(
+      columns: 2,
+      stroke: none,
+      table.hline(),
+      table.header([*Matrix Type*], [*Eigenvalues*]),
+      table.hline(),
+      [Positive definite], [All positive],
+      [Positive semidefinite and singular],
+      [All nonnegative; at least one zero],
+      [Indefinite], [At least one positive and one negative],
+      [Negative definite], [All negative],
+      table.hline(),
+    )
+    Therefore, the eigenvalues of the matrix $A$ is
+    $
+      det(A - lambda I) = & det [lr(mat(2, 0; 0, 0) - lambda mat(1, 0; 0, 1))] \
+                        = & det [lr(mat(2, 0; 0, 0) - mat(lambda, 0; 0, lambda))] \
+                        = & det [lr(mat(2 - lambda, 0; 0, -lambda))],
+    $
+    and since $det mat(a, b; c, d) = a d - b c$, then we have
+    $
+      det(A - lambda I) = (2 - lambda)(-lambda).
+    $
+    Therefore, the eigenvalues are $lambda=2$ or $lambda=0$. Since both are nonnegative and one is zero, then the matrix $A$ is positive semidefinite and singular.
+  ]
 
 + Find the gradient of $f(x, y) = x y^2 + e^x$ at (0, 2).
   #proof[
     $frac(partial, partial x) f(x, y) = y^2 + e^x$, and $frac(partial, partial y) f(x, y) = 2x y$
   ]
-+ Evaluate $integral_0^2 3 x ^2 dif x$.
++ Evaluate $integral_0^2 3 x^2 dif x$.
   #proof[
     $
       integral_0^2 3x^2 dif x = lr(frac(3x^3, 3) |)_0^2 = 2^3 = 8.
@@ -160,14 +199,14 @@ This chapter will focus on the concept of probability theory.
   ]
 // ziya:cell julia id=0dvy output=none show=code
 //using CairoMakie
-// 
+//
 // x = range(-3, 3; length=100)
 // y = range(-3, 3; length=100)
 // z = [xi^2 - yj^2 for xi in x, yj in y]
-// 
+//
 // fig = Figure()
 // ax = Axis3(fig[1, 1]; xlabel="x", ylabel="y", zlabel="z")
 // surface!(ax, x, y, z)
-// 
+//
 // fig
 // ziya:end
