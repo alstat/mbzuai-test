@@ -136,8 +136,46 @@ This chapter will focus on the concept of probability theory.
 
 + An $m times 3$ matrix $A$ has rank 1. Given that $A x = b$ is consistent, what is the dimension of its solution set?
 
-+ Project $u = (3, 1)^T$ orthogonally onto the span of $v = (1, 1)^T$.
-
++ Project $u = mat(3, 1)^top$ orthogonally onto the span of $v = mat(1, 1)^top$.
+  #proof[
+    Using the projection formula we have:
+    $
+      "proj"_"span"{v}(u) = frac(u dot v, v dot v)v= frac(3 + 1, 1 + 1)mat(1; 1)
+    $
+  ]
+// ziya:cell julia id=fz22 output=none
+//using CairoMakie
+// 
+// fig = Figure(size = (560, 500))
+// ax = Axis(fig[1, 1]; xlabel = "x", ylabel = "y",
+//           aspect = DataAspect(), title = "Orthogonal projection")
+// 
+// # The span of v = (1, 1) is the line y = x.
+// lines!(ax, [-0.4, 3.6], [-0.4, 3.6];
+//        color = :steelblue, linewidth = 2, label = "span(v): y = x")
+// 
+// # Draw u from the origin and the perpendicular segment from P to u.
+// lines!(ax, [0, 3], [0, 1]; color = :gray, linewidth = 2)
+// lines!(ax, [2, 3], [2, 1];
+//        color = :darkorange, linestyle = :dash, linewidth = 2)
+// 
+// # Right-angle marker at P.
+// s = 0.15
+// lines!(ax, [2-s, 2, 2+s], [2-s, 2-2s, 2-s];
+//        color = :black, linewidth = 1.5)
+// 
+// scatter!(ax, [2, 3], [2, 1]; color = [:steelblue, :darkorange],
+//          markersize = 12)
+// text!(ax, 1.9, 2.1; text = "P = (2, 2)", align = (:right, :bottom))
+// text!(ax, 3.1, 1.0; text = "u = (3, 1)", align = (:left, :center))
+// 
+// xlims!(ax, -0.4, 4.3)
+// ylims!(ax, -0.4, 3.6)
+// axislegend(ax; position = :lt)
+// 
+// display(fig)
+// # save("orthogonal_projection.svg", fig)
+// ziya:end
 + What are the eigenvalues of $mat(3, 2; 2, 3)$?
   #proof[
     Let $A$ be the given matrix, then 
@@ -197,7 +235,7 @@ This chapter will focus on the concept of probability theory.
   #align(center)[
     #image("notes-julia-plot.jpg", width: 80%)
   ]
-// ziya:cell julia id=0dvy output=none show=code
+// ziya:cell julia id=0dvy output=none
 //using CairoMakie
 //
 // x = range(-3, 3; length=100)
