@@ -1,5 +1,3 @@
-#import "@preview/cetz:0.3.4": canvas, draw
-
 #let title = "Introduction to Probability, Calculus, & Machine Learning"
 #let subtitle = "A problem / solution"
 #let author = "Al-Ahmadgaid B. Asaad"
@@ -301,3 +299,4 @@ This chapter will focus on the concept of probability theory.
 == Machine Learning
 + What probability does binary logistic regression assign to class 1 when the logit is zero?
 
+  
