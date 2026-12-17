@@ -1,3 +1,5 @@
+#import "@preview/cetz:0.3.4": canvas, draw
+
 #let title = "Introduction to Probability, Calculus, & Machine Learning"
 #let subtitle = "A problem / solution"
 #let author = "Al-Ahmadgaid B. Asaad"
@@ -140,10 +142,10 @@ This chapter will focus on the concept of probability theory.
   #proof[
     Using the projection formula we have:
     $
-      "proj"_"span"{v}(u) = frac(u dot v, v dot v)v= frac(3 + 1, 1 + 1)mat(1; 1)
+      "proj"_"span"{v}(u) = frac(u^top v, norm(v))v= frac(3 + 1, 1 + 1)mat(1; 1) = frac(4, 2)mat(1; 1) = mat(2; 2).
     $
   ]
-// ziya:cell julia id=fz22 output=none
+// ziya:cell julia id=fz22 output=none show=code
 //using CairoMakie
 // 
 // fig = Figure(size = (560, 500))
@@ -235,7 +237,7 @@ This chapter will focus on the concept of probability theory.
   #align(center)[
     #image("notes-julia-plot.jpg", width: 80%)
   ]
-// ziya:cell julia id=0dvy output=none
+// ziya:cell julia id=0dvy output=none show=code
 //using CairoMakie
 //
 // x = range(-3, 3; length=100)
@@ -248,3 +250,54 @@ This chapter will focus on the concept of probability theory.
 //
 // fig
 // ziya:end
+
+== Statistics
++ What is the sample variance of 2, 4, 6, using the unbiased variance formula?
+  #proof[
+    The unbiased variance formula is given by:
+    $
+      v(bold(x); accent(x, macron)) = frac(1, n-1) sum_(i=1)^(n-1) (x_i - overline(x))^2, quad accent(x, macron)=frac(1, n)sum_(i=1)^n x_i,
+    $
+    So that,
+    $
+      v([2, 4, 6]) = 4
+    $
+  ]
+// ziya:cell julia id=x1lt output=none
+//using Statistics
+// 
+// var([2, 4, 6]; corrected=true)
+// 
+// ziya:end
++ A sample of 100 independent observations has SD 6. What is the estimated standard error of the sample mean?
+  #proof[
+    $hat("SE")(accent(x, macron)) = frac(s, sqrt(n)) = frac(6, sqrt(100)) = 0.6$
+  ]
+// ziya:cell julia id=x2ie output=none
+//6/sqrt(100)
+// ziya:end
++ Seven of ten i.i.d. Bernoulli trials succeed. What is the MLE of the success probability?
+  #proof[
+    The MLE is the observed proportion of successes: $hat(p) = frac(7, 10)$.
+  ]
++ A normal sample has $n = 16, accent(x, macron) = 12,$ and $s=4$. What is the one-sample t statistic for $H_0: mu = 10$? \
+  #h(2em) Answer: 
+  $
+    t = frac(accent(x, macron) - mu_0, s / sqrt(n)) = frac(12 - 10, 4/sqrt(16)) = 2.
+  $
+  
++ Blood pressure is measured before and after treatment in the same 20 participants. Assuming normal differences, which mean comparison is appropriate? Paired t-test, Welch's two-sample t-test, Two-proportion z-test, or Pearson chi-square test of independence? \
+  #h(2em) Answer: Paired t-test
+  
++ A valid preregistered test returns $p=0.03$ and uses significance level of 0.05. Which conclusion follows? The probability of the null is 3%, the effect is large, the evidence falls short of the chosen level, or reject the null at the chosen level. \ 
+  #h(2em) Answer: reject the null at the chosen level
+
++ Which interpretation of a 95% frequentist confidence procedure is correct? 95% of individual observations fall in its interval; 95% of sample means equal the population mean; over repeated sampling 95% of its intervals cover the fixed parameter, under its assumptions; or, after observing the data, every computed interval contains 95% of the parameter distribution. \
+  #h(2em) Answer: over repeated sampling 95% of its intervals cover the fixed parameter, under its assumptions.
+
++ What is a Type II error? Rejecting a true null, failing to reject a false null, rejecting a false null, or failing to reject a true null. \
+  #h(2em) Answer: Failing to reject a false null
+  
+== Machine Learning
++ What probability does binary logistic regression assign to class 1 when the logit is zero?
+
