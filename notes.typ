@@ -146,7 +146,7 @@ This chapter will focus on the concept of probability theory.
   #proof[
     $frac(partial, partial x) f(x, y) = y^2 + e^x$, and $frac(partial, partial y) f(x, y) = 2x y$
   ]
-+ Evaluate $integral_0^2 3 x ^2 dif x$.
++ Evaluate $integral_0^2 3 x^2 dif x$.
   #proof[
     $
       integral_0^2 3x^2 dif x = lr(frac(3x^3, 3) |)_0^2 = 2^3 = 8.
@@ -160,14 +160,14 @@ This chapter will focus on the concept of probability theory.
   ]
 // ziya:cell julia id=0dvy output=none show=code
 //using CairoMakie
-// 
+//
 // x = range(-3, 3; length=100)
 // y = range(-3, 3; length=100)
 // z = [xi^2 - yj^2 for xi in x, yj in y]
-// 
+//
 // fig = Figure()
 // ax = Axis3(fig[1, 1]; xlabel="x", ylabel="y", zlabel="z")
 // surface!(ax, x, y, z)
-// 
+//
 // fig
 // ziya:end
