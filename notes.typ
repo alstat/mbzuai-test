@@ -297,6 +297,101 @@ This chapter will focus on the concept of probability theory.
   #h(2em) Answer: Failing to reject a false null
   
 == Machine Learning
-+ What probability does binary logistic regression assign to class 1 when the logit is zero?
++ What probability does binary logistic regression assign to class 1 when the logit is zero? \
+  #h(2em) Answer: When the logit is zero, then 
+  $
+    sigma(z) = &frac(1, 1 + e^(-z)) \ 
+    sigma(0) = &frac(1, 1 + e^(0)) = 0.5
+  $
+// ziya:cell julia id=apte output=none
+//using CairoMakie
+// 
+// sigmoid(z) = 1 / (1 + exp(-z))
+// z = range(-6, 6; length = 400)
+// 
+// fig = Figure(size = (600, 400))
+// ax = Axis(fig[1, 1];
+//     xlabel = "Logit",
+//     ylabel = "Probability of class 1",
+//     title = "Binary logistic regression",
+//     yticks = 0:0.25:1,
+// )
+// 
+// lines!(ax, z, sigmoid.(z); color = :steelblue, linewidth = 3)
+// 
+// # Dashed guides from the axes to (0, 0.5).
+// lines!(ax, [-6, 0], [0.5, 0.5]; color = :gray, linestyle = :dash)
+// lines!(ax, [0, 0], [0, 0.5]; color = :gray, linestyle = :dash)
+// scatter!(ax, [0], [0.5]; color = :darkorange, markersize = 14)
+// text!(ax, 0.25, 0.45; text = "(0, 0.5)", align = (:left, :top))
+// 
+// xlims!(ax, -6, 6)
+// ylims!(ax, 0, 1)
+// 
+// print(1 / (1 + exp(0)))
+// display(fig)
+// 
+// ziya:end
+// ziya:cell julia id=evd0 output=none
+//1 / (1+exp(0))
+// ziya:end
 
++ A model assigns probability 0.25 to class 1 and the true label is 1. What is its binary cross-entropy loss? \
+
+  #h(2em) Answer: The formula is 
+  $
+    L = &-[y ln(p) + (1 - y)ln(1-p)] \
+      = &-[y ln(0.25) + (1 - y) ln(0.75)] \       
+  $
+  Since the true label is 1, then
+  $
+    L = -ln(0.25) = -ln(frac(1, 4))
+  $
++ A classifier has 24 true positives, 8 false positives, and 16 false negatives. What are the precision and recall, in that order? \
+  Answer: The following are the formulas: \ 
+  $
+    "Precision" = &frac("TP", "TP" + "FP") = frac(24, 24 + 8) = 0.75 \
+    "Recall" = &frac("TP", "TP" + "FN") = frac(24, 24 + 16) = 0.6
+  $
++ When evaluating a scaled model with $k$-fold cross-validation, how should the scaler be fitted for a given fold? \
+  Answer: Fit it on the training and reuse the scaler on the validation.
   
++ Which penalty most directly encourages exact zero coefficients in standard regularized linear regression? \ 
+  Answer: L1 penalty.
+// ziya:cell julia id=kzm6 output=none show=code
+//using CairoMakie
+// 
+// β = range(-1.2, 1.8; length = 601)
+// β₀ = 0.7
+// λ = 1.0
+// 
+// fit_loss(b) = 0.5 * (b - β₀)^2
+// lasso(b) = fit_loss(b) + λ * abs(b)
+// ridge(b) = fit_loss(b) + (λ / 2) * b^2
+// 
+// β_lasso = sign(β₀) * max(abs(β₀) - λ, 0)
+// β_ridge = β₀ / (1 + λ)
+// 
+// fig = Figure(size = (700, 420))
+// ax = Axis(fig[1, 1];
+//     xlabel = "Coefficient β",
+//     ylabel = "Objective (lower is better)",
+//     title = "Lasso sets the coefficient to zero; ridge shrinks it",
+// )
+// 
+// lines!(ax, β, fit_loss.(β); color = :gray, linestyle = :dash,
+//        label = "No penalty")
+// lines!(ax, β, lasso.(β); color = :darkorange, linewidth = 3,
+//        label = "Lasso (L₁)")
+// lines!(ax, β, ridge.(β); color = :steelblue, linewidth = 3,
+//        label = "Ridge (L₂)")
+// 
+// scatter!(ax, [β_lasso], [lasso(β_lasso)]; color = :darkorange, markersize = 12)
+// scatter!(ax, [β_ridge], [ridge(β_ridge)]; color = :steelblue, markersize = 12)
+// scatter!(ax, [β₀], [fit_loss(β₀)]; color = :gray, markersize = 10)
+// 
+// ax.xticks = ([-1.0, 0.0, 0.35, 0.7, 1.5], ["−1", "0", "0.35", "0.7", "1.5"])
+// axislegend(ax; position = :rt)
+// display(fig)
+// ziya:end
++ 
